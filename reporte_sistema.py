@@ -8,12 +8,9 @@ from abc import ABC, abstractmethod
 from datetime import datetime
 from typing import List, Dict
 
-
-# =============================================================================
 # PATRÓN STRATEGY
 # Propósito: Define una familia de algoritmos (formatos de exportación),
 # los encapsula y los hace intercambiables sin modificar el código cliente.
-# =============================================================================
 
 class EstrategiaExportacion(ABC):
     """Interfaz base para todas las estrategias de exportación."""
@@ -80,13 +77,10 @@ class EstrategiaHTML(EstrategiaExportacion):
     def nombre_formato(self) -> str:
         return "HTML"
 
-
-# =============================================================================
 # PATRÓN OBSERVER
 # Propósito: Define una dependencia uno-a-muchos entre objetos, de modo que
 # cuando el sujeto (GeneradorReportes) cambia de estado, todos sus
 # observadores son notificados automáticamente.
-# =============================================================================
 
 class ObservadorReporte(ABC):
     """Interfaz base para todos los observadores del sistema de reportes."""
@@ -143,9 +137,7 @@ class ObservadorEstadisticas(ObservadorReporte):
             print(f"  Formato {fmt}: {cantidad} reporte(s)")
 
 
-# =============================================================================
 # SUJETO OBSERVABLE (usa Strategy internamente)
-# =============================================================================
 
 class GeneradorReportes:
     """
@@ -158,7 +150,7 @@ class GeneradorReportes:
         self._observadores: List[ObservadorReporte] = []
         self._estrategia: EstrategiaExportacion = EstrategiaCSV()  # Default
 
-    # --- Métodos del patrón Observer ---
+    # Métodos del patrón Observer 
 
     def suscribir(self, observador: ObservadorReporte) -> None:
         self._observadores.append(observador)
@@ -172,13 +164,13 @@ class GeneradorReportes:
         for obs in self._observadores:
             obs.actualizar(evento, datos)
 
-    # --- Métodos del patrón Strategy ---
+    # Métodos del patrón Strategy 
 
     def set_estrategia(self, estrategia: EstrategiaExportacion) -> None:
         self._estrategia = estrategia
         print(f"  [Strategy] Estrategia cambiada a: {estrategia.nombre_formato()}")
 
-    # --- Lógica de negocio ---
+    # Lógica de negocio 
 
     def generar_reporte(self, titulo: str, metricas: Dict, critico: bool = False) -> str:
         datos = {
@@ -196,10 +188,7 @@ class GeneradorReportes:
 
         return resultado
 
-
-# =============================================================================
 # DEMO DE EJECUCIÓN
-# =============================================================================
 
 if __name__ == "__main__":
     print("=" * 60)
